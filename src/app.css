@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+/* Глобальные переменные на будущее (тени, анимации) */
+/* Светлая тема по умолчанию */
+:root {
+  --bg: #F7F8FA;
+  --ink: #1F2328;
+  --mute: #6B7280;
+  --card: #FFFFFF;
+  --line: #E5E7EB;
+
+  --accent: #2F7C7C;
+  --accent-hover: #276A6A;
+  --accent-soft: #E6F1F0;
+
+  --ease: cubic-bezier(.2,.8,.2,1);
+}
+
+/* Тёмная тема */
+.dark {
+  --bg: #0F1113;
+  --ink: #E8EAED;
+  --mute: #949BA4;
+  --card: #16191C;
+  --line: #30363D;
+
+  --accent: #52C3BE;
+  --accent-hover: #46AAA6;
+  --accent-soft: #1C2A2A;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font-feature-settings: "ss01","cv11";
+}
+
+/* Чтобы Tailwind-цвета работали с переменными */
+.bg-bg    { background-color: var(--bg); }
+.bg-card  { background-color: var(--card); }
+.text-ink { color: var(--ink); }
+.text-mute { color: var(--mute); }
+.border-line { border-color: var(--line); }
+.bg-accent { background-color: var(--accent); }
+.bg-accent-hover { background-color: var(--accent-hover); }
+.bg-accent-soft { background-color: var(--accent-soft); }
+.text-accent { color: var(--accent); }
+
+
+a, button {
+    cursor: pointer;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0); }
+  50%      { box-shadow: 0 0 0 6px rgba(0,0,0,0.06); }
+}
+
+/* Лёгкий bump */
+@keyframes bump {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+
+/* Утилиты для Tailwind */
+.animatepulseGlow {
+  animation: pulseGlow 2.2s var(--ease) infinite;
+}
+.animatebump {
+  animation: bump 0.28s var(--ease);
+}
