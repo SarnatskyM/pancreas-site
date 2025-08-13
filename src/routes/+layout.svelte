@@ -1,4 +1,5 @@
 <script>
+  import { onMount } from "svelte";
   import "../app.css";
   let mobileOpen = false;
 
@@ -11,30 +12,26 @@
 
   const toggleMobile = () => (mobileOpen = !mobileOpen);
   const closeMobile = () => (mobileOpen = false);
-
+  //   localStorage.setItem("theme", "dark");
   const toggleTheme = () => {
-    if (document.documentElement.classList.contains("dark")) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-    }
+   
   };
+
+  onMount(() => {
+    document.documentElement.classList.add("dark");
+     localStorage.setItem("theme", "dark");
+  });
 </script>
 
 <div class="min-h-screen flex flex-col bg-bg text-ink">
-
   <header
     class="border-b border-line bg-card/60 backdrop-blur supports-[backdrop-filter]:bg-card/60"
   >
     <div class="mx-auto max-w-6xl px-4 py-4 flex items-center justify-between">
-
       <a href="/" class="flex items-center gap-3">
         <div class="h-8 w-8 rounded-lg bg-accent"></div>
         <span class="font-semibold tracking-tight">Панкреато</span>
       </a>
-
 
       <nav class="hidden md:flex items-center gap-6 text-sm text-mute">
         {#each links as link}
@@ -42,7 +39,7 @@
             >{link.text}</a
           >
         {/each}
-        <button
+        <!-- <button
           on:click={toggleTheme}
           aria-label="Переключить тему"
           class="ml-2 inline-flex items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-sm font-medium hover:shadow-soft transition-all"
@@ -59,7 +56,7 @@
               aria-hidden="true">🌙</span
             >
           </span>
-        </button>
+        </button> -->
       </nav>
 
       <button
@@ -96,7 +93,7 @@
               </a>
             </li>
           {/each}
-          <button
+          <!-- <button
             on:click={toggleTheme}
             aria-label="Переключить тему"
             class="ml-2 inline-flex w-[50px] items-center gap-2 rounded-xl border border-line bg-card px-3 py-2 text-sm font-medium hover:shadow-soft transition-all"
@@ -113,7 +110,7 @@
                 aria-hidden="true">🌙</span
               >
             </span>
-          </button>
+          </button> -->
         </ul>
       </nav>
     {/if}
